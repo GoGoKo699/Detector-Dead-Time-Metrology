@@ -1,0 +1,26 @@
+[
+  {
+    "authors": "Matteo G. A. Paris",
+    "title": "Quantum estimation for quantum technology",
+    "url": "https://arxiv.org/abs/0804.2981v3",
+    "sections": "§2 on classical and quantum Fisher information"
+  },
+  {
+    "authors": "F. Albarelli et al.",
+    "title": "Restoring Heisenberg scaling in noisy quantum metrology by monitoring the environment",
+    "url": "https://arxiv.org/abs/1803.05891",
+    "role": "Environmental monitoring and imperfect detection motivate the efficiency comparison. Here the lost fraction arises from a renewal process."
+  },
+  {
+    "authors": "P. Warszawski and H. M. Wiseman",
+    "title": "Quantum Trajectories for Realistic Photodetection I",
+    "url": "https://arxiv.org/abs/quant-ph/0206125",
+    "role": "Detector dynamics can change the conditional record. The nonextending counter here is an idealized classical instrument."
+  },
+  {
+    "authors": "K. Wan and R. Lasenby",
+    "title": "New bounds on adaptive quantum metrology under Markovian noise",
+    "url": "https://arxiv.org/abs/2108.11390",
+    "role": "Independent residual dephasing belongs to the parallel-noise regime. The Brownian path argument gives a direct bound in this commuting case."
+  }
+]
