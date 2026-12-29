@@ -1,0 +1,14 @@
+# Frequency sensing with detector dead time
+
+**Does the fraction of recorded phase flips determine the scaling of a frequency measurement?** A counter that goes blind after each registered flip permits at least order T√T local Fisher information in elapsed time T. Independent misses at the same long-run efficiency allow only order T.
+
+Read README.md for the physical question and resource costs.
+For the theorem and its assumptions use science/model.md (A renewable sensing window).
+For derivations use science/proof.md (Why a delayed timestamp repairs a missed flip).
+For the learning sequence use learning/README.md, M01 through M30.
+For attribution use references/RELATED_WORK.md and references/sources.json.
+Run python3 verification/check.py with Python 3.10 or later with NumPy.
+
+For h=½ and T=10⁶ the one-cycle scaled contrast loss is about 0.377 and slope divided by a is about 0.394. Double correction reduces contrast to about 0.214. The finite transfer checks the correction rule, leaving the deadline and converse to the proof.
+
+Reproduction instructions — verification/README.md
