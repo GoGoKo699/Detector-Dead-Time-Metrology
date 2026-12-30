@@ -12,7 +12,7 @@ Let F*(T,M) be the supremum of classical Fisher information at zero over these p
 F^*(T,M)=\Theta\!\left(\min\{M,T^2\}\right).
 ```
 
-This page proves achievability. The [adaptive converse](https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/main/science/detector_bound.md) bounds information even if the controller uses every available record. Its proof retains the residual detector clock. The shorter argument here improves the [binary projection protocol](proof.md) in the unit case by using more storage. It makes no claim about global estimation or a fixed memory cap.
+This page proves achievability. The [adaptive converse](https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/bf415b5775bc2e0597960728e21dda19dbd02f7c/science/detector_bound.md) bounds information even if the controller uses every available record. Its proof retains the residual detector clock. The construction here improves the [binary projection protocol](proof.md) in the unit case by using more storage. It makes no claim about global estimation or a fixed memory cap.
 
 ## What a live mark tells us
 
@@ -32,7 +32,7 @@ Write B for the logical qubit and A for the next fresh qubit in state zero. Let 
 C=I\otimes P_+ + X\otimes P_- .
 ```
 
-The antisymmetric component sets the sensor bit to one. With θ=ωu/2 and total slot parity s, applying C after the physical evolution returns the sensor to zero. On B and A the net operator is
+Here X denotes Pauli X. The antisymmetric component sets the sensor bit to one. With θ=ωu/2 and total slot parity s, applying C after the physical evolution returns the sensor to zero. On B and A the net operator is
 
 ```math
 e^{-i\theta}P_+ + (-1)^s e^{i\theta}P_-
@@ -43,16 +43,16 @@ The exchange bit stays coherent and is uncomputed. No measurement of s is availa
 
 ## Carry the clock through readout
 
-At a live start expose K slots of width u with h=Ku between 1/4 and 1/2. Use A₁ through Aₖ once each and keep them. Store all outputs after h. If X is the first hit time measured from this live start, its report arrives at X+1, exactly the next live boundary. Wait even when the whole window was empty. The idle sensor in zero only picks up an irrelevant phase. Its jumps still operate the detector.
+At a live start expose K slots of width u with h=Ku between 1/4 and 1/2. Use a separate blank for each slot and keep them. Store all outputs after h. If X is the first hit time measured from this live start, its report arrives at X+1, exactly the next live boundary. Wait even when the whole window was empty. The idle sensor in zero only picks up an irrelevant phase. Its jumps still operate the detector.
 
-* If X is in slot j, keep Aⱼ as the new logical qubit.
+* If X is in slot j, keep the jth blank as the new logical qubit.
 * If X exceeds h, keep B.
 
 Trace out all other qubits. Reuse the storage at the next live boundary. Slot endpoints can use any consistent convention since a Poisson arrival there has probability zero. No further registered event is possible within the window. Later **hidden** flips still act during any remaining exposures. The detector is never reset by a gate, a discard or a fresh logical preparation.
 
 ## Exact transfer with a visible syndrome
 
-Work relative to the all-zero state. An initial logical one is a single excitation, conserved by every slot. For a fixed path write G for its amplitude in the selected output relative to the phase of the vacuum. Then the output matrix element ρ₁₀ is multiplied by G, and the excited population by |G|². Before the first hit the bus amplitude picks up a factor exp(iθ) cos θ per slot. Once Aⱼ has been selected by the timestamp, later slots do not touch it. Their vacuum phases cancel. With c=cos θ the result is
+Work relative to the all-zero state. An initial logical one is a single excitation, conserved by every slot. For a fixed path write G for its amplitude in the selected output relative to the phase of the vacuum. Then the output matrix element ρ₁₀ is multiplied by G, and the excited population by |G|². Before the first hit the bus amplitude picks up a factor exp(iθ) cos θ per slot. No later slot touches the jth blank, even before the controller learns the timestamp. Their vacuum phases cancel. With c=cos θ the result is
 
 ```math
 \begin{aligned}

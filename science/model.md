@@ -6,7 +6,11 @@ The detector starts live. A hit at time s while live is timestamped and reported
 
 A cycle runs from one live start to the next. Its duration is X+d for X exponentially distributed with mean one. The reported fraction converges to 1/(1+d) by the renewal law and the Poisson strong law. The detector therefore loses a positive fraction even for arbitrarily long T.
 
-## Operational result
+## Two access costs
+
+For d=ℓ=1, the [SWAP construction](swap.md) uses a fresh storage qubit per slot. Together with the [adaptive upper bound](https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/bf415b5775bc2e0597960728e21dda19dbd02f7c/science/detector_bound.md), it gives optimal local information of order min{M,T²} with a hard cap M on interventions. The binary projection construction below uses a different memory layout and allows general fixed d and ℓ.
+
+## Binary projection result
 
 For all sufficiently large T there is a hard-deadline protocol with O(T²) binary syndrome checks and ordinary classical Fisher information at ω=0 at least c(d,ℓ) T^(3/2), with c positive. The comparator independently reports each hit with probability 1/(1+d). For that detector every adaptive strategy has local information at most T/(4r), where r=d/(1+d) is the missed rate. Even immediate reports obey this upper bound.
 
