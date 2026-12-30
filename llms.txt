@@ -1,14 +1,9 @@
 # Frequency sensing with detector dead time
 
-**Does the fraction of recorded phase flips determine the scaling of a frequency measurement?** A counter that goes blind after each registered flip permits at least order T√T local Fisher information in elapsed time T. Independent misses at the same long-run efficiency allow only order T.
+For unit delay and nonextending unit dead time, science/swap.md proves how delayed retrieval attains local information of order min{M,T²}. Elapsed time T includes all waiting. M counts interventions on every path. Read the matching adaptive upper bound at https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/bf415b5775bc2e0597960728e21dda19dbd02f7c/science/detector_bound.md.
 
-Read README.md for the physical question and resource costs.
-For the theorem and its assumptions use science/model.md (A renewable sensing window).
-For derivations use science/proof.md (Why a delayed timestamp repairs a missed flip).
-For the learning sequence use learning/README.md, M01 through M30.
-For attribution use references/RELATED_WORK.md and references/sources.json.
-Run python3 verification/check.py with Python 3.10 or later with NumPy.
+Keep the detector clock during storage. A mark reveals its first flip time. The slot's total parity remains hidden, even with a vacuum syndrome. Use verification/check_swap.py to test both the physical encoding and an incorrect bus-only rule.
 
-For h=½ and T=10⁶ the one-cycle scaled contrast loss is about 0.377 and slope divided by a is about 0.394. Double correction reduces contrast to about 0.214. The finite transfer checks the correction rule, leaving the deadline and converse to the proof.
+For the binary projection code at other fixed delays, see science/model.md and science/proof.md. The latter gives the independent-thinning comparison. Run verification/check.py for that version.
 
-Reproduction instructions — verification/README.md
+Use README.md for navigation, learning/README.md for the source bridge and 30 milestones, references/RELATED_WORK.md and references/sources.json for attribution and verification/README.md for reproduction.

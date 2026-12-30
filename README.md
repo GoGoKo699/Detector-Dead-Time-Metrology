@@ -1,34 +1,41 @@
 # Frequency sensing with detector dead time
 
-**Does the fraction of recorded phase flips determine the scaling of a frequency measurement?** A counter that goes blind after each registered flip permits at least order T√T local Fisher information in elapsed time T. Independent misses at the same long-run efficiency allow only order T.
+**How much information can a delayed timestamp recover?** One noisy qubit can attain order T² Fisher information at zero frequency even though its detector misses half the flips in the long run. The price is order T² interventions and noiseless storage. With a smaller intervention budget M the optimal information has order min{M,T²}.
 
-A sensor accumulates Z phase and suffers unit-rate Poisson Z flips. Each registered flip carries an exact timestamp delivered after a fixed positive delay. A registered flip starts a known, nonextending blind interval at least as long as the delay. Fast code checks can interrupt an exposure before the report arrives. A noiseless qubit stores the result until the detector recovers.
+The sensor accumulates Z phase and suffers unit-rate Poisson Z flips. A registered flip gives an exact timestamp one time unit later. The detector is blind during that unit. Missed flips leave its recovery time unchanged. The elapsed budget T includes every wait.
 
-| Resource | Use |
-|---|---|
-| Time | T including waits and storage |
-| Check count | O(T²), with instantaneous ideal control |
-| Readout | A single binary measurement at zero frequency |
+## Let the flip store the qubit
 
-The lower bound does not settle the best exponent. Unknown recovery times, finite-speed controls and uniform estimation over a frequency interval remain outside the guarantee.
+Each slot couples the sensor to the exchange symmetry of the current logical qubit and a fresh blank. At zero frequency a flip swaps the logical state into that blank. Once the timestamp arrives, retrieve the corresponding slot. A second flip in the same slot can undo the transfer. The [channel calculation](science/swap.md) averages over this hidden possibility and keeps every readout.
+
+| Goal at zero frequency | Interventions on every run | Storage used by this construction |
+|---|---|---|
+| Order T√T information | O(T√T) | O(√T) qubits |
+| Order T² information | O(T²) | O(T) qubits |
+
+[Finite-Cadence Quantum Metrology](https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/bf415b5775bc2e0597960728e21dda19dbd02f7c/science/detector_bound.md) proves the matching intervention bound for adaptive strategies by keeping the detector clock and tracing out hidden parity. The [independent-miss comparison](science/proof.md#independent-misses) explains why independent losses at the same efficiency allow only order T information.
+
+These statements assume ideal instantaneous controls. The storage figures are sufficient amounts. The theorem concerns local information and leaves global frequency estimation, noisy storage and finite gate speeds open.
 
 ## Read the argument
 
-- [A renewable sensing window](science/model.md)
-- [Why a delayed timestamp repairs a missed flip](science/proof.md)
+- [Delayed SWAP retrieval, exact slope and hard deadline](science/swap.md)
+- [Renewal model and the earlier binary check for general fixed delays](science/model.md)
+- [Projection proof and independent thinning](science/proof.md)
 - [Learning guide and 30 milestones](learning/README.md)
 - [Related work and bibliography](references/RELATED_WORK.md)
 - [Reading routes for language models](llms.txt)
 
-## Reproduce the example
+## Reproduce the examples
 
-Use Python 3.10 or later with NumPy. From the repository root run
+Use Python 3.11 or later with NumPy. From the repository root run
 
 ~~~sh
+python3 verification/check_swap.py
 python3 verification/check.py
 ~~~
 
-For h=½ and T=10⁶ the one-cycle scaled contrast loss is about 0.377 and slope divided by a is about 0.394. Double correction reduces contrast to about 0.214. The finite transfer checks the correction rule, leaving the deadline and converse to the proof.
+For five slots of width 0.1 the first check gives contrast 0.981278 and Y slope 0.203177. Always keeping the original qubit gives contrast 0.621859. The second check covers the binary projection code.
 
 ## Purpose and contact
 

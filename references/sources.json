@@ -22,5 +22,16 @@
     "title": "New bounds on adaptive quantum metrology under Markovian noise",
     "url": "https://arxiv.org/abs/2108.11390",
     "role": "Independent residual dephasing belongs to the parallel-noise regime. The Brownian path argument gives a direct bound in this commuting case."
+  },
+  {
+    "authors": "Michael A. Nielsen and Isaac L. Chuang",
+    "title": "Quantum Computation and Quantum Information, 10th Anniversary Edition (2010)",
+    "url": "https://assets.cambridge.org/97811070/02173/toc/9781107002173_toc.pdf",
+    "sections": "§§8.2, 8.3.1, 8.3.3, 8.3.5 and 10.3"
+  },
+  {
+    "title": "Finite-Cadence Quantum Metrology",
+    "url": "https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/bf415b5775bc2e0597960728e21dda19dbd02f7c/science/detector_bound.md",
+    "role": "Adaptive upper bound with a persistent detector clock"
   }
 ]
