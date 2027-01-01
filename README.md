@@ -37,6 +37,12 @@ python3 verification/check.py
 
 For five slots of width 0.1 the first check gives contrast 0.981278 and Y slope 0.203177. Always keeping the original qubit gives contrast 0.621859. The second check covers the binary projection code.
 
+## From timestamped swaps to global precision
+
+Timestamp feedback and progressively longer coherent blocks attain the optimal worst-case squared frequency error of order max(1/M,1/T²) on any fixed bounded band with hard time and intervention caps.
+
+[Derivation and scope](science/global-frequency.md) · [Worked example](learning/README.md#global-frequency) · [Finite check](verification/check_global_frequency.py)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

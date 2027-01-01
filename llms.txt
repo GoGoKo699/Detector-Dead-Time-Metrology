@@ -7,3 +7,7 @@ Keep the detector clock during storage. A mark reveals its first flip time. The 
 For the binary projection code at other fixed delays, see science/model.md and science/proof.md. The latter gives the independent-thinning comparison. Run verification/check.py for that version.
 
 Use README.md for navigation, learning/README.md for the source bridge and 30 milestones, references/RELATED_WORK.md and references/sources.json for attribution and verification/README.md for reproduction.
+
+From timestamped swaps to global precision
+Timestamp feedback and progressively longer coherent blocks attain the optimal worst-case squared frequency error of order max(1/M,1/T²) on any fixed bounded band with hard time and intervention caps.
+Read science/global-frequency.md for the proof, learning/README.md for the exercise and verification/README.md for the check.
