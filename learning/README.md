@@ -55,3 +55,13 @@ The first ten steps set the clock, noise and measurement model. The second phase
 | M30 | [What explains the separation?](../science/proof.md) | Compare thinning with the [intervention bound](https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/bf415b5775bc2e0597960728e21dda19dbd02f7c/science/detector_bound.md) and explain the role of the clock. | M29 |
 
 [Overview](../README.md) · [Bibliography](../references/RELATED_WORK.md) · [Worked check](../verification/check.py)
+
+<a name="global-frequency"></a>
+
+## From timestamped swaps to global precision
+
+Suppose two candidate frequencies differ by many phase wraps in the longest block. How can an instrument distinguish them without knowing the frequency to start with?
+
+**Solution.** First restrict the frequency with short blocks. After each subsequent slot subtract the current center by a known Z rotation, so the physical evolution depends on the residual. Use the long block only over its monotone interval. A short-block failure is costly and needs more repetitions than a late failure.
+
+[Full argument](../science/global-frequency.md) · [Check the calculation](../verification/check_global_frequency.py)
